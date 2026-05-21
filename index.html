@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pinjaman Online</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-top: 0;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      border: none;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eef4ff;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Website Pinjaman Online</h1>
+    <p>Simulasi Pengajuan Pinjaman</p>
+  </header>
+
+  <div class="container">
+    <h2>Form Pengajuan</h2>
+
+    <label>Nama Lengkap</label>
+    <input type="text" id="nama" placeholder="Masukkan nama">
+
+    <label>Jumlah Pinjaman</label>
+    <input type="number" id="pinjaman" placeholder="Contoh: 5000000">
+
+    <label>Tenor</label>
+    <select id="tenor">
+      <option value="3">3 Bulan</option>
+      <option value="6">6 Bulan</option>
+      <option value="12">12 Bulan</option>
+    </select>
+
+    <button onclick="hitungPinjaman()">Ajukan Pinjaman</button>
+
+    <div class="result" id="hasil"></div>
+  </div>
+
+  <script>
+    function hitungPinjaman() {
+      const nama = document.getElementById("nama").value;
+      const pinjaman = parseFloat(document.getElementById("pinjaman").value);
+      const tenor = parseInt(document.getElementById("tenor").value);
+
+      if (!nama || !pinjaman) {
+        alert("Mohon isi semua data.");
+        return;
+      }
+
+      const bunga = 0.1; // 10%
+      const total = pinjaman + (pinjaman * bunga);
+      const cicilan = total / tenor;
+
+      const hasil = document.getElementById("hasil");
+      hasil.style.display = "block";
+
+      hasil.innerHTML = `
+        <h3>Pengajuan Berhasil</h3>
+        <p><strong>Nama:</strong> ${nama}</p>
+        <p><strong>Total Pinjaman:</strong> Rp ${pinjaman.toLocaleString()}</p>
+        <p><strong>Total Bayar:</strong> Rp ${total.toLocaleString()}</p>
+        <p><strong>Cicilan per Bulan:</strong> Rp ${cicilan.toFixed(0).toLocaleString()}</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
